@@ -995,6 +995,7 @@ function close() {
   if (saveTimer) { clearTimeout(saveTimer); saveDb(); }
   ttsMod.shutdown();
   lesson.close();
+  notebookDB.close();
 }
 if (require.main === module) start();
 module.exports = {handler, start, close};

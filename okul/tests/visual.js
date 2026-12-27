@@ -9,7 +9,7 @@ const app = require('../server')
 const http = require('node:http').createServer(app.handler)
 const assert = require('node:assert/strict')
 async function verify() {
-  const browser = await chromium.launch()
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
   try {
     await new Promise((r, j) => http.once('error', j).listen(0, '127.0.0.1', r))
     const url = 'http://127.0.0.1:' + http.address().port

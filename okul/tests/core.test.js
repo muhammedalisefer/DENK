@@ -12,7 +12,7 @@ const fails = (p, n) => assert.rejects(p, (e) => e.status === n)
 const start = { material: 'K1', approved: true, version: 1, mode: 'Gelişmiş' }
 test('T01 T02 T05 T06 T22 T24 T26 T27 T34 • sınıf sınırı, yanıtlar ve kalıcılık', async (t) => {
   const fs = require('fs'),
-    dir = fs.mkdtempSync('/tmp/denk-check-'),
+    dir = fs.mkdtempSync(require('path').join(require('os').tmpdir(), 'denk-check-')),
     file = dir + '/test.sqlite'
   let db = open(file)
   t.after(() => {

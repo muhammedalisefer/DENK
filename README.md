@@ -93,6 +93,17 @@ Node.js **22.22.1 veya üzeri** ve npm gerekir. Komutları depo kökünden çal�
 | Okul | `cd okul && npm ci && HOST=127.0.0.1 PORT=8189 npm start` | [127.0.0.1:8189](http://127.0.0.1:8189/) |
 | Web | `cd web && npm ci && npm run dev` | [localhost:5173](http://localhost:5173/) |
 
+### Windows
+
+Projeyi `C:\DENK` gibi **kısa bir klasöre** indirin. Uzun yollarda dosyalar açılmayabilir veya `npm ci` hata verebilir. Klasör yolu uzunsa önce `git config --global core.longpaths true` çalıştırın.
+
+- `Okul-Baslat.bat` okul sürümünü [127.0.0.1:8189](http://127.0.0.1:8189/) adresinde açar. Tabletlerin de bağlanması için PowerShell’de önce `$env:HOST="0.0.0.0"` yazıp dosyayı oradan başlatın.
+- `Web-Baslat.bat` web sürümünü [localhost:5173](http://localhost:5173/) adresinde açar.
+
+İlk açılışta bağımlılıklar kurulur. Tablodaki `HOST=... npm start` yazımı Bash içindir, PowerShell’de çalışmaz. Okul sürümündeki yerel ses motorlarının kurulumu (`SesKur.sh`) Linux içindir.
+
+Web sürümünde `npm run dev` ve `npm start` yerel veritabanı tablolarını kendiliğinden kurar. Yalnızca bu adım için `npm run db:local` kullanın.
+
 Bağımlılıkları kurduktan sonra aşağıdaki kontrolleri çalıştırabilirsiniz.
 
 ```bash

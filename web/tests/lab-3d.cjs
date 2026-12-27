@@ -52,6 +52,7 @@ const url=process.argv[2]||'http://127.0.0.1:8966/'
  await save('.measure-lab','phone')
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
  await p.goto(url+'lab/',{waitUntil:'networkidle'})
+ await p.locator('.item').first().waitFor()
  const list=await p.locator('.item').evaluateAll(els=>els.map(a=>new URL('/lab/#rehber/'+a.dataset.table,location.href).href))
  assert.equal(list.length,12)
  const route=async u=>{await p.goto(u);await p.waitForSelector('[data-choice]')}
